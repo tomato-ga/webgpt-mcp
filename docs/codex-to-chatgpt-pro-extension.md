@@ -4,12 +4,12 @@ This is the primary workflow when Codex needs ChatGPT Web `Pro 拡張` to produc
 
 ## Boundary
 
-Codex drives the workflow by calling the `webgpt` MCP server. ChatGPT Web does not call Codex directly.
+Codex drives the workflow by calling the `codex_gptpro` MCP server. ChatGPT Web does not call Codex directly.
 
 ```text
 Codex
-  -> call webgpt MCP prepare_pro_browser when first-run login is needed
-  -> call webgpt MCP run_pro_prompt
+  -> call codex-gptpro MCP prepare_pro_browser when first-run login is needed
+  -> call codex-gptpro MCP run_pro_prompt
   -> MCP opens ChatGPT Web in Chrome
   -> MCP verifies/selects Pro 拡張
   -> MCP sends a bounded planning prompt
@@ -68,8 +68,8 @@ docs/implementation/<task_id>/IMPLEMENTATION_NOTES.md
 ## Failure Handling
 
 - If Pro is still generating, `run_pro_prompt` waits and polls. Pro runs can take several minutes.
-- If the `webgpt` Chrome profile is not logged in, call `prepare_pro_browser`, log in once in the opened Chrome window, then rerun `run_pro_prompt`.
-- Chrome 136+ ignores CDP for the default Chrome data directory, so the default backend uses `~/.webgpt-mcp/chrome-user-data` and `--profile-directory=webgpt`.
+- If the `codex-gptpro` Chrome profile is not logged in, call `prepare_pro_browser`, log in once in the opened Chrome window, then rerun `run_pro_prompt`.
+- Chrome 136+ ignores CDP for the default Chrome data directory, so the default backend uses `~/.codex-gptpro/chrome-user-data` and `--profile-directory=codex-gptpro`.
 - If `MCP_PRO_USE_SYSTEM_CHROME_PROFILE=true` is set and regular Chrome is already running without CDP, call `prepare_pro_browser` or `run_pro_prompt` with `allowChromeRestart: true` only when it is acceptable to quit and relaunch Google Chrome.
 - If polite quit is blocked and closing Chrome is still acceptable, add `forceChromeRestart: true`; this sends SIGTERM to Google Chrome but does not use SIGKILL.
 - If there is no start/end marker, ask Pro once to reformat the same answer.

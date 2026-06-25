@@ -13,19 +13,19 @@ function shutdown(signal: NodeJS.Signals): void {
     return;
   }
   shuttingDown = true;
-  console.log(`webgpt-mcp received ${signal}; shutting down`);
+  console.log(`codex-gptpro received ${signal}; shutting down`);
   const forceExitTimer = setTimeout(() => {
-    console.error("webgpt-mcp shutdown timed out");
+    console.error("codex-gptpro shutdown timed out");
     process.exit(1);
   }, 10_000);
   forceExitTimer.unref();
 
   server.close((error) => {
     if (error) {
-      console.error("webgpt-mcp shutdown failed", error);
+      console.error("codex-gptpro shutdown failed", error);
       process.exit(1);
     }
-    console.log("webgpt-mcp stopped");
+    console.log("codex-gptpro stopped");
     process.exit(0);
   });
 }
@@ -34,11 +34,11 @@ process.on("SIGINT", shutdown);
 process.on("SIGTERM", shutdown);
 
 process.on("uncaughtException", (error) => {
-  console.error("webgpt-mcp uncaught exception", error);
+  console.error("codex-gptpro uncaught exception", error);
   shutdown("SIGTERM");
 });
 
 process.on("unhandledRejection", (reason) => {
-  console.error("webgpt-mcp unhandled rejection", reason);
+  console.error("codex-gptpro unhandled rejection", reason);
   shutdown("SIGTERM");
 });

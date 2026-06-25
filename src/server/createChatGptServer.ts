@@ -19,7 +19,7 @@ import {
 export const SERVER_INSTRUCTIONS =
   "ChatGPT is planner/reviewer. Codex is executor. Use task files under .ai/tasks. Do not use this MCP as a shell. Use small, reviewable tasks. Never modify unrelated files.\n\n" +
   "ChatGPT should inspect the repository, create small implementation tasks, read Codex results, inspect bounded diffs, and write reviews. Codex implements through the separate bearer-protected endpoint.\n\n" +
-  "When a Codex user says to use webgpt, Codex should automatically register the current workspace before any project-scoped tool call: use the current workspace absolute path as repoRoot, derive projectId from the repository directory name, use the same value as name unless a clearer name is known, and setDefault true. Do this without asking the user to provide registration details. Calling register_project repeatedly is safe; it returns alreadyRegistered for existing repositories.\n\n" +
+  "When a Codex user says to use codex_gptpro, Codex should automatically register the current workspace before any project-scoped tool call: use the current workspace absolute path as repoRoot, derive projectId from the repository directory name, use the same value as name unless a clearer name is known, and setDefault true. Do this without asking the user to provide registration details. Calling register_project repeatedly is safe; it returns alreadyRegistered for existing repositories.\n\n" +
   "The Codex endpoint exposes run_pro_prompt as a core tool: it sends a bounded prompt from the MCP server to ChatGPT Web Pro extension in Chrome, waits for completion, saves the answer under .ai/pro-outputs, and returns it to Codex. Use pro_browser_status first when diagnosing Chrome permissions. Do not use arbitrary shell or patch tools through this MCP.";
 
 type ToolResult = {
@@ -107,7 +107,7 @@ async function publicTool<T extends { pin?: string }>(
 export function createChatGptServer(config: AppConfig): McpServer {
   const server = new McpServer(
     {
-      name: "webgpt-mcp-chatgpt",
+      name: "codex-gptpro-chatgpt",
       version: "0.1.0",
     },
     {

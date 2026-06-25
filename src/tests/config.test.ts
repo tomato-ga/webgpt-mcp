@@ -20,7 +20,7 @@ describe("config", () => {
 
   it("loads optional project registry and auth values", () => {
     const repoRoot = makeTempRepo();
-    const projectsFile = path.join(os.tmpdir(), `webgpt-projects-${Date.now()}.json`);
+    const projectsFile = path.join(os.tmpdir(), `codex-gptpro-projects-${Date.now()}.json`);
     fs.writeFileSync(
       projectsFile,
       JSON.stringify({
@@ -46,7 +46,7 @@ describe("config", () => {
   it("loads multiple projects from MCP_PROJECTS_FILE", () => {
     const firstRepoRoot = makeTempRepo();
     const secondRepoRoot = makeTempRepo();
-    const projectsFile = path.join(os.tmpdir(), `webgpt-projects-${Date.now()}.json`);
+    const projectsFile = path.join(os.tmpdir(), `codex-gptpro-projects-${Date.now()}.json`);
     fs.writeFileSync(
       projectsFile,
       JSON.stringify(
@@ -74,7 +74,7 @@ describe("config", () => {
   });
 
   it("rejects missing registered project roots instead of creating them", () => {
-    const projectsFile = path.join(os.tmpdir(), `webgpt-projects-missing-${Date.now()}.json`);
+    const projectsFile = path.join(os.tmpdir(), `codex-gptpro-projects-missing-${Date.now()}.json`);
     fs.writeFileSync(
       projectsFile,
       JSON.stringify({
@@ -83,7 +83,7 @@ describe("config", () => {
           {
             id: "missing",
             name: "Missing",
-            repoRoot: "/tmp/webgpt-mcp-does-not-exist",
+            repoRoot: "/tmp/codex-gptpro-does-not-exist",
           },
         ],
       }),

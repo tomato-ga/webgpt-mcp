@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const label = process.env.MCP_LAUNCHD_LABEL || "local.webgpt-mcp";
+const label = process.env.MCP_LAUNCHD_LABEL || "local.codex-gptpro";
 const domain = `gui/${process.getuid?.() ?? ""}`;
 const sourcePlist = path.join(projectRoot, "ops", `${label}.plist`);
 const launchAgentsDir = path.join(os.homedir(), "Library", "LaunchAgents");

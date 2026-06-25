@@ -101,26 +101,26 @@ export function ensureRepoWorkspace(repoRoot: string): void {
       [
         "# Repository Agent Notes",
         "",
-        "This repository is connected to webgpt-mcp.",
+        "This repository is connected to codex-gptpro.",
         "Use `.ai/tasks`, `.ai/results`, and `.ai/reviews` for ChatGPT/Codex handoff.",
-        "When asked to use `webgpt`, first call `register_project` for this repository with `setDefault: true`; do not ask the user to do registration manually.",
+        "When asked to use `codex_gptpro`, first call `register_project` for this repository with `setDefault: true`; do not ask the user to do registration manually.",
         "Do not modify unrelated files.",
         "",
       ].join("\n"),
       "utf8",
     );
   } else {
-    const contextPath = path.join(repoRoot, ".ai/context/webgpt-workflow.md");
+    const contextPath = path.join(repoRoot, ".ai/context/codex-gptpro-workflow.md");
     if (!fs.existsSync(contextPath)) {
       fs.writeFileSync(
         contextPath,
         [
-          "# webgpt MCP Workflow",
+          "# codex-gptpro MCP Workflow",
           "",
           "ChatGPT is the planner/reviewer. Codex is the executor.",
           "Use `.ai/tasks` for implementation tasks, `.ai/results` for Codex reports, and `.ai/reviews` for review decisions.",
-          "When asked to use `webgpt`, first call `register_project` for this repository with `setDefault: true`; do not ask the user to do registration manually.",
-          "Do not use webgpt-mcp as a shell or patch application service.",
+          "When asked to use `codex_gptpro`, first call `register_project` for this repository with `setDefault: true`; do not ask the user to do registration manually.",
+          "Do not use codex-gptpro as a shell or patch application service.",
           "",
         ].join("\n"),
         "utf8",

@@ -5,7 +5,7 @@ import type { AppConfig } from "../core/config.js";
 import { ensureRepoWorkspace } from "../core/paths.js";
 
 export function makeTempRepo(): string {
-  const repoRoot = fs.mkdtempSync(path.join(os.tmpdir(), "webgpt-mcp-"));
+  const repoRoot = fs.mkdtempSync(path.join(os.tmpdir(), "codex-gptpro-"));
   fs.writeFileSync(
     path.join(repoRoot, "package.json"),
     JSON.stringify(
@@ -33,7 +33,7 @@ export function makeConfig(repoRoot = makeTempRepo()): AppConfig {
     repoRoot,
     defaultProjectId: "default",
     projects: [{ id: "default", name: "default", repoRoot }],
-    projectRegistryPath: path.join(os.tmpdir(), `webgpt-projects-${Date.now()}.json`),
+    projectRegistryPath: path.join(os.tmpdir(), `codex-gptpro-projects-${Date.now()}.json`),
     publicPin: "pin",
     allowInsecurePublicNoPin: false,
     codexToken: "token",

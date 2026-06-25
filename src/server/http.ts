@@ -93,7 +93,7 @@ export function createHttpApp(config: AppConfig): express.Express {
   app.get("/readyz", (_request, response) => {
     response.json({
       ok: true,
-      service: "webgpt-mcp",
+      service: "codex-gptpro",
       uptimeSec: Math.floor(process.uptime()),
     });
   });
@@ -119,7 +119,7 @@ export function startHttpServer(config: AppConfig): Promise<http.Server> {
   const app = createHttpApp(config);
   return new Promise((resolve, reject) => {
     const server = app.listen(config.port, config.host, () => {
-      console.log(`webgpt-mcp listening on http://${config.host}:${config.port}`);
+      console.log(`codex-gptpro listening on http://${config.host}:${config.port}`);
       resolve(server);
     });
     server.keepAliveTimeout = 65_000;

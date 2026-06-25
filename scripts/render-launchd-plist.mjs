@@ -14,7 +14,7 @@ function readOption(name) {
   return index >= 0 ? args[index + 1] : undefined;
 }
 
-const label = readOption("label") || process.env.MCP_LAUNCHD_LABEL || "local.webgpt-mcp";
+const label = readOption("label") || process.env.MCP_LAUNCHD_LABEL || "local.codex-gptpro";
 const outputPath = readOption("output");
 const nodePath = readOption("node") || process.execPath;
 const distIndexPath = path.join(projectRoot, "dist/index.js");

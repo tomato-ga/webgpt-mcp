@@ -12,9 +12,11 @@ if (!fs.existsSync(distIndexPath)) {
   process.exit(1);
 }
 
-const repoRoot = fs.mkdtempSync(path.join(os.tmpdir(), "webgpt-smoke-repo-"));
-const secondRepoRoot = fs.mkdtempSync(path.join(os.tmpdir(), "webgpt-smoke-repo-two-"));
-const registeredRepoRoot = fs.mkdtempSync(path.join(os.tmpdir(), "webgpt-smoke-registered-repo-"));
+const repoRoot = fs.mkdtempSync(path.join(os.tmpdir(), "codex-gptpro-smoke-repo-"));
+const secondRepoRoot = fs.mkdtempSync(path.join(os.tmpdir(), "codex-gptpro-smoke-repo-two-"));
+const registeredRepoRoot = fs.mkdtempSync(
+  path.join(os.tmpdir(), "codex-gptpro-smoke-registered-repo-"),
+);
 fs.writeFileSync(path.join(repoRoot, "package.json"), JSON.stringify({ scripts: {} }, null, 2));
 fs.writeFileSync(
   path.join(secondRepoRoot, "package.json"),
@@ -26,7 +28,7 @@ fs.writeFileSync(
   JSON.stringify({ scripts: {} }, null, 2),
 );
 fs.writeFileSync(path.join(registeredRepoRoot, "registered.txt"), "from registered project\n");
-const projectsFile = path.join(os.tmpdir(), `webgpt-projects-${process.pid}.json`);
+const projectsFile = path.join(os.tmpdir(), `codex-gptpro-projects-${process.pid}.json`);
 fs.writeFileSync(
   projectsFile,
   JSON.stringify(
@@ -58,7 +60,7 @@ const child = spawn(process.execPath, [distIndexPath], {
     MCP_CODEX_TOKEN: codexToken,
     MCP_INSECURE_PUBLIC_NO_PIN: "false",
     MCP_PRO_BROWSER_MODE: "mock",
-    MCP_PRO_MOCK_RESPONSE: "webgpt smoke pro ok",
+    MCP_PRO_MOCK_RESPONSE: "codex-gptpro smoke pro ok",
   },
   stdio: ["ignore", "pipe", "pipe"],
 });
@@ -264,7 +266,7 @@ try {
     ok:
       proPrompt.status === 200 &&
       !proPrompt.json.result?.isError &&
-      proPrompt.json.result?.content?.[0]?.text.includes("webgpt smoke pro ok"),
+      proPrompt.json.result?.content?.[0]?.text.includes("codex-gptpro smoke pro ok"),
   });
 
   const codexProjects = await mcpPost(

@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-const label = process.env.MCP_LAUNCHD_LABEL || "local.webgpt-mcp";
+const label = process.env.MCP_LAUNCHD_LABEL || "local.codex-gptpro";
 const domain = `gui/${process.getuid?.() ?? ""}`;
 const targetPlist = path.join(os.homedir(), "Library", "LaunchAgents", `${label}.plist`);
 

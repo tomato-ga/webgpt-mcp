@@ -58,10 +58,10 @@ const DEFAULT_TIMEOUT_SEC = 900;
 const DEFAULT_POLL_INTERVAL_SEC = 5;
 const DEFAULT_MAX_RESPONSE_BYTES = 200_000;
 const DEFAULT_BROWSER_MODE: BrowserBackend = "playwright-chrome";
-const DEFAULT_CHROME_PROFILE_DIRECTORY = "webgpt";
+const DEFAULT_CHROME_PROFILE_DIRECTORY = "codex-gptpro";
 const DEFAULT_CHROME_AUTOMATION_USER_DATA_DIR = path.join(
   os.homedir(),
-  ".webgpt-mcp/chrome-user-data",
+  ".codex-gptpro/chrome-user-data",
 );
 
 function modelLabel(inputLabel?: string): string {
@@ -143,7 +143,7 @@ function ensurePrivateDirectory(directory: string): void {
     if (current === os.homedir()) {
       continue;
     }
-    if (current.includes(`${path.sep}.webgpt-mcp`)) {
+    if (current.includes(`${path.sep}.codex-gptpro`)) {
       fs.chmodSync(current, 0o700);
     }
   }
@@ -293,7 +293,7 @@ function formatAppleScriptError(raw: string): string {
   if (raw.includes("-1743") || raw.includes("権限がありません")) {
     return [
       "Chrome Pro automation requires macOS Automation/Accessibility permission.",
-      "Grant the process running webgpt-mcp permission to control Google Chrome and System Events.",
+      "Grant the process running codex-gptpro permission to control Google Chrome and System Events.",
       "System Settings > Privacy & Security > Accessibility and Automation.",
       `Raw error: ${raw.trim()}`,
     ].join(" ");
@@ -537,7 +537,7 @@ function writeArtifacts(
 
 async function runMockBrowser(input: RunProPromptInput): Promise<BrowserRunResult> {
   const started = Date.now();
-  const responseText = process.env.MCP_PRO_MOCK_RESPONSE || "webgpt pro mock response";
+  const responseText = process.env.MCP_PRO_MOCK_RESPONSE || "codex-gptpro pro mock response";
   return {
     backend: "mock",
     pageText: `${input.prompt}\n${responseText}`,
@@ -986,7 +986,7 @@ async function runChromeAppleScript(input: RunProPromptInput): Promise<BrowserRu
     throw new Error("Chrome Pro automation currently requires macOS.");
   }
   const started = Date.now();
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "webgpt-pro-"));
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "codex-gptpro-"));
   const promptPath = path.join(tempDir, "prompt.txt");
   const outputPath = path.join(tempDir, "page.txt");
   fs.writeFileSync(promptPath, input.prompt, { encoding: "utf8", mode: 0o600 });
@@ -1096,11 +1096,11 @@ export async function prepareProBrowserTool(input: PrepareProBrowserInput = {}):
       keptOpen: keepOpen,
       instructions: loginRequired
         ? [
-            "The webgpt Chrome window is open.",
+            "The codex-gptpro Chrome window is open.",
             "Log in to ChatGPT once in that window.",
             "After login completes, call run_pro_prompt again.",
           ]
-        : ["ChatGPT appears to be logged in for the webgpt Chrome profile."],
+        : ["ChatGPT appears to be logged in for the codex-gptpro Chrome profile."],
     };
   } finally {
     if (browser) {

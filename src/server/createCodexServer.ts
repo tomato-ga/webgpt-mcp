@@ -88,7 +88,7 @@ async function codexTool(
 export function createCodexServer(config: AppConfig): McpServer {
   const server = new McpServer(
     {
-      name: "webgpt-mcp-codex",
+      name: "codex-gptpro-codex",
       version: "0.1.0",
     },
     {
@@ -129,7 +129,7 @@ export function createCodexServer(config: AppConfig): McpServer {
     "prepare_pro_browser",
     {
       description:
-        "Open the normal Google Chrome profile directory for webgpt to ChatGPT without sending a prompt, so the user can complete first-run login before run_pro_prompt.",
+        "Open the normal Google Chrome profile directory for codex-gptpro to ChatGPT without sending a prompt, so the user can complete first-run login before run_pro_prompt.",
       inputSchema: prepareProBrowserInputSchema,
     },
     async (input) => codexTool(config, "prepare_pro_browser", () => prepareProBrowserTool(input)),

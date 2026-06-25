@@ -50,7 +50,7 @@ describe("pro tools", () => {
 
   it("writes request and response artifacts in mock mode", async () => {
     process.env.MCP_PRO_BROWSER_MODE = "mock";
-    process.env.MCP_PRO_MOCK_RESPONSE = "webgpt pro mock ok";
+    process.env.MCP_PRO_MOCK_RESPONSE = "codex-gptpro pro mock ok";
     const config = makeConfig();
 
     const result = await runProPromptTool(config, {
@@ -62,11 +62,13 @@ describe("pro tools", () => {
 
     expect(result.backend).toBe("mock");
     expect(result.modelLabel).toBe("Pro 拡張");
-    expect(result.responseText).toBe("webgpt pro mock ok");
+    expect(result.responseText).toBe("codex-gptpro pro mock ok");
     expect(result.requestPath).toBeTruthy();
     expect(result.responsePath).toBeTruthy();
     expect(fs.readFileSync(result.requestPath ?? "", "utf8")).toContain("Return a short plan.");
-    expect(fs.readFileSync(result.responsePath ?? "", "utf8")).toContain("webgpt pro mock ok");
+    expect(fs.readFileSync(result.responsePath ?? "", "utf8")).toContain(
+      "codex-gptpro pro mock ok",
+    );
   });
 
   it("prepares browser successfully in mock mode", async () => {

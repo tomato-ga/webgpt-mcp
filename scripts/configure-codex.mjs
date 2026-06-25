@@ -13,7 +13,8 @@ const configPath = path.join(codexDir, "config.toml");
 const env = fs.existsSync(envPath) ? parse(fs.readFileSync(envPath, "utf8")) : {};
 const codexToken = process.env.MCP_CODEX_TOKEN || env.MCP_CODEX_TOKEN;
 const port = process.env.MCP_PORT || env.MCP_PORT || "8788";
-const serverName = "webgpt";
+const serverName = "codex_gptpro";
+const legacyServerNames = ["webgpt"];
 
 fs.mkdirSync(codexDir, { recursive: true });
 const existing = fs.existsSync(configPath) ? fs.readFileSync(configPath, "utf8") : "";
@@ -31,7 +32,10 @@ function removeServerBlock(input, name) {
   return input.replace(pattern, "");
 }
 
-const withoutOldAliases = removeServerBlock(existing, serverName);
+const withoutOldAliases = [serverName, ...legacyServerNames].reduce(
+  (input, name) => removeServerBlock(input, name),
+  existing,
+);
 const next = `${withoutOldAliases.trimEnd()}${withoutOldAliases.trim() ? "\n\n" : ""}${block}`;
 fs.writeFileSync(configPath, next.endsWith("\n") ? next : `${next}\n`, {
   encoding: "utf8",

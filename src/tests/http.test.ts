@@ -44,7 +44,7 @@ describe("http", () => {
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({
       ok: true,
-      service: "webgpt-mcp",
+      service: "codex-gptpro",
     });
   });
 

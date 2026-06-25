@@ -23,7 +23,7 @@ projects.local.json.bak-*
 ops/*.plist
 
 # Local browser/profile data
-.webgpt-mcp/
+.codex-gptpro/
 chrome-user-data/
 
 # OS/editor noise
