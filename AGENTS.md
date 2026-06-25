@@ -1,0 +1,6 @@
+# Repository Agent Notes
+
+This repository is connected to webgpt-mcp.
+Use `.ai/tasks`, `.ai/results`, and `.ai/reviews` for ChatGPT/Codex handoff.
+When asked to use `webgpt`, first call `register_project` for this repository with `setDefault: true`; do not ask the user to do registration manually.
+Do not modify unrelated files.
